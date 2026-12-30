@@ -1,0 +1,15 @@
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        # Given: the number of stairs to reach the top
+        # Required: the number of distinct ways we can get to the top
+
+        def dfs(leftover):
+            if leftover == 2:
+                return 2
+
+            if leftover == 1:
+                return 1
+            
+            return dfs(leftover - 1) + dfs(leftover - 2)
+        
+        return dfs(n)
